@@ -2,6 +2,16 @@
 
 10 sanal makineli bir laboratuvar ağında **segmentsiz (Flat LAN)** ve **mikro-segmentli (Zero-Trust)** mimarilerin SMB (`445/tcp`) ve SSH (`22/tcp`) yatay hareket (lateral movement) üzerindeki etkisini sayısal olarak karşılaştıran final projesi paketi.
 
+> **Kapsamlı Akademik Proje Raporu:** [RAPOR.md](RAPOR.md) (Topoloji diyagramı, 10 VM envanteri, karar tablosu, sayısal bulgular ve etik kurallar)
+
+## Özet Sonuç Grafiği
+
+![Segmentsiz vs Mikro-Segmentli Karşılaştırma Grafiği](results/comparison_chart.svg)
+
+- `vm03-kali` (LAN istemci ihlali): **9/9 → 0/9** erişilebilir host (**%100 azalma**)
+- `vm04-win10` (yetkili Windows istemci ihlali): **9/9 → 1/9** erişilebilir host (**%88.9 azalma**)
+- Ağ geneli 90 yönlü düğüm çifti: **90 → 9** erişilebilir çift (**%90.0 azalma**)
+
 ## Klasör Yapısı
 
 - `policy/microseg_policy.json` — 10 VM envanteri, 5 segment (DMZ, LAN-CLIENT, OPT1-APP, OPT2-DATA, OPT3-MGMT) ve düğüm bazlı Allow/Deny politika kuralları.

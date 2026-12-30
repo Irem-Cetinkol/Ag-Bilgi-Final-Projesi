@@ -127,11 +127,17 @@ Simülatör (`python sim/simulate.py`) ve 7 birim testi (`python -m unittest dis
 
 ### 5.3. Görsel Çıktılar
 
-Simülatör aşağıdaki görselleri ve etkileşimli raporu otomatik üretir:
-- Önce/sonra çubuk grafiği: [results/comparison_chart.svg](results/comparison_chart.svg)
-- 10×10 erişilebilirlik matrisi (ısı haritası): [results/reachability_heatmap.svg](results/reachability_heatmap.svg)
-- Tarayıcıda açılabilir özet panel: [results/dashboard.html](results/dashboard.html)
+#### Önce / Sonra Erişilebilir Hedef Sayısı Karşılaştırması
+
+![Segmentsiz vs Mikro-Segmentli Karşılaştırma Grafiği](results/comparison_chart.svg)
+
+#### 10×10 Düğüm Erişilebilirlik Matrisi (SMB 445 & SSH 22)
+
+![10x10 Düğüm Erişilebilirlik Matrisi](results/reachability_heatmap.svg)
+
+- Tam karar tablosu (180 yönlü kural, GitHub'da tablo olarak görüntülenir): [results/decision_table.csv](results/decision_table.csv)
 - Ham JSON metrikleri: [results/simulation_results.json](results/simulation_results.json)
+- Yerel tarayıcı için etkileşimli özet panel (indirilip yerel tarayıcıda açılır): [results/dashboard.html](results/dashboard.html)
 
 ---
 
