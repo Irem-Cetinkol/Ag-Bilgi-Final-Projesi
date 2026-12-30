@@ -14,7 +14,7 @@
 - `lab/lateral_movement_test.sh` — Kali VM üzerinde çalıştırılacak zararlı kod içermeyen `nmap` + `ssh` + `smbclient` + `tcpdump` test scripti.
 - `RAPOR.md` — Kapsamlı akademik proje raporu.
 
-## Hızlı Çalıştırma (Bu Bilgisayarda)
+## Hızlı Çalıştırma 
 
 ```powershell
 python -m unittest discover -s sim -v
