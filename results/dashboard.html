@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<title>Mikro-Segmentasyon Simulasyon Sonuclari</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 28px auto; max-width: 1020px; color: #1e293b; background: #f8fafc; }
+  h1, h2 { color: #0f172a; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+  .card .val { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .red { color: #dc2626; } .green { color: #059669; } .blue { color: #2563eb; }
+  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  .allow { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  .deny { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <h1>Mikro-Segmentasyonun Yayilimi Sinirlama Etkisi (10 VM)</h1>
+  <p><strong>Test Tarihi:</strong> 2026-12-30 &nbsp;|&nbsp; <strong>Surum:</strong> 1.0.0 &nbsp;|&nbsp; <strong>Kaynak Test Dugumu:</strong> vm03-kali (LAN-CLIENT)</p>
+
+  <div class="cards">
+    <div class="card"><div>Segmentsiz Erisilebilir Host</div><div class="val red">9 / 9</div></div>
+    <div class="card"><div>Mikro-Segmentli Erisilebilir Host</div><div class="val green">0 / 9</div></div>
+    <div class="card"><div>Yayilim Yuzeyi Azalmasi</div><div class="val blue">%100.0</div></div>
+    <div class="card"><div>Engellenen / Loglanan Deneme</div><div class="val">18 / 18</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Once / Sonra Sayisal Karsilastirma</h2>
+    <img src="comparison_chart.svg" alt="Karsilastirma Grafigi"/>
+  </div>
+
+  <div class="panel">
+    <h2>10x10 Dugum Erisilebilirlik Matrisi (SMB &amp; SSH)</h2>
+    <img src="reachability_heatmap.svg" alt="Erisilebilirlik Matrisi"/>
+  </div>
+
+  <div class="panel">
+    <h2>vm03-kali Tarama ve Erisim Denemesi Detay Tablosu</h2>
+    <table>
+      <thead><tr><th>Hedef VM</th><th>Zone</th><th>Servis</th><th>Segmentsiz Sonuc</th><th>Mikro-Seg Kural</th><th>Mikro-Seg Sonuc</th></tr></thead>
+      <tbody><tr><td>vm01-web</td><td>DMZ</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm01-web</td><td>DMZ</td><td>SMB (445)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm02-dns</td><td>DMZ</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm02-dns</td><td>DMZ</td><td>SMB (445)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm04-win10</td><td>LAN-CLIENT</td><td>SSH (22)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-08)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm04-win10</td><td>LAN-CLIENT</td><td>SMB (445)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-08)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm05-win11</td><td>LAN-CLIENT</td><td>SSH (22)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-08)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm05-win11</td><td>LAN-CLIENT</td><td>SMB (445)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-08)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm06-app1</td><td>OPT1-APP</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm06-app1</td><td>OPT1-APP</td><td>SMB (445)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm07-app2</td><td>OPT1-APP</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm07-app2</td><td>OPT1-APP</td><td>SMB (445)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm08-filesrv</td><td>OPT2-DATA</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm08-filesrv</td><td>OPT2-DATA</td><td>SMB (445)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm09-db</td><td>OPT2-DATA</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm09-db</td><td>OPT2-DATA</td><td>SMB (445)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm10-mgmt-log</td><td>OPT3-MGMT</td><td>SSH (22)</td><td>OPEN / ACCESS_GRANTED</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr><tr><td>vm10-mgmt-log</td><td>OPT3-MGMT</td><td>SMB (445)</td><td>CLOSED / NO_SERVICE</td><td><span class="deny">DENY</span> (POL-99)</td><td>FILTERED / BLOCKED</td></tr></tbody>
+    </table>
+  </div>
+</body>
+</html>

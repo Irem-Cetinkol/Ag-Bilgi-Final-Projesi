@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "project": "Mikro-Segmentasyonun Yayilimi Sinirlama Etkisi Simulasyonu",
+    "version": "1.0.0",
+    "test_date": "2026-12-30",
+    "default_action": "DENY",
+    "tested_lateral_ports": [22, 445],
+    "ethics": {
+      "isolated_lab_only": true,
+      "no_malware": true,
+      "masked_credentials": true
+    }
+  },
+  "zones": {
+    "DMZ": {"vlan": 10, "subnet": "10.10.10.0/24", "description": "Disa acik web ve DNS sunuculari"},
+    "LAN-CLIENT": {"vlan": 20, "subnet": "10.10.20.0/24", "description": "Son kullanici istemcileri ve test dugumu"},
+    "OPT1-APP": {"vlan": 30, "subnet": "10.10.30.0/24", "description": "Uygulama katmani sunuculari"},
+    "OPT2-DATA": {"vlan": 40, "subnet": "10.10.40.0/24", "description": "Dosya ve veritabani sunuculari"},
+    "OPT3-MGMT": {"vlan": 50, "subnet": "10.10.50.0/24", "description": "Yonetim, bastion ve SIEM/log sunucusu"}
+  },
+  "nodes": [
+    {
+      "id": "vm01-web",
+      "hostname": "web01.lab.local",
+      "ip": "10.10.10.11",
+      "flat_ip": "192.168.100.11",
+      "zone": "DMZ",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Web Sunucusu (Nginx)",
+      "open_ports": {"22": "SSH", "80": "HTTP", "443": "HTTPS"},
+      "auth_accepts_lateral": {"22": true, "445": false}
+    },
+    {
+      "id": "vm02-dns",
+      "hostname": "dns01.lab.local",
+      "ip": "10.10.10.12",
+      "flat_ip": "192.168.100.12",
+      "zone": "DMZ",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Dahili DNS Sunucusu (BIND9)",
+      "open_ports": {"22": "SSH", "53": "DNS"},
+      "auth_accepts_lateral": {"22": true, "445": false}
+    },
+    {
+      "id": "vm03-kali",
+      "hostname": "kali01.lab.local",
+      "ip": "10.10.20.10",
+      "flat_ip": "192.168.100.10",
+      "zone": "LAN-CLIENT",
+      "os": "Kali Linux 2024.4",
+      "role": "Kontrollu Tarama ve Erisim Test Dugumu",
+      "open_ports": {"22": "SSH"},
+      "auth_accepts_lateral": {"22": false, "445": false}
+    },
+    {
+      "id": "vm04-win10",
+      "hostname": "win10-01.lab.local",
+      "ip": "10.10.20.21",
+      "flat_ip": "192.168.100.21",
+      "zone": "LAN-CLIENT",
+      "os": "Windows 10 Pro 22H2",
+      "role": "Kullanici Istemcisi 1",
+      "open_ports": {"445": "SMB"},
+      "auth_accepts_lateral": {"22": false, "445": true}
+    },
+    {
+      "id": "vm05-win11",
+      "hostname": "win11-01.lab.local",
+      "ip": "10.10.20.22",
+      "flat_ip": "192.168.100.22",
+      "zone": "LAN-CLIENT",
+      "os": "Windows 11 Pro 23H2",
+      "role": "Kullanici Istemcisi 2",
+      "open_ports": {"445": "SMB"},
+      "auth_accepts_lateral": {"22": false, "445": true}
+    },
+    {
+      "id": "vm06-app1",
+      "hostname": "app01.lab.local",
+      "ip": "10.10.30.11",
+      "flat_ip": "192.168.100.31",
+      "zone": "OPT1-APP",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Uygulama Sunucusu 1 (API + Samba Paylasimi)",
+      "open_ports": {"22": "SSH", "445": "SMB", "8080": "HTTP-APP"},
+      "auth_accepts_lateral": {"22": true, "445": true}
+    },
+    {
+      "id": "vm07-app2",
+      "hostname": "app02.lab.local",
+      "ip": "10.10.30.12",
+      "flat_ip": "192.168.100.32",
+      "zone": "OPT1-APP",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Uygulama Sunucusu 2 (DVWA Test Ortami)",
+      "open_ports": {"22": "SSH", "80": "HTTP"},
+      "auth_accepts_lateral": {"22": true, "445": false}
+    },
+    {
+      "id": "vm08-filesrv",
+      "hostname": "file01.lab.local",
+      "ip": "10.10.40.11",
+      "flat_ip": "192.168.100.41",
+      "zone": "OPT2-DATA",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Merkezi Dosya Sunucusu (Samba SMB)",
+      "open_ports": {"22": "SSH", "445": "SMB"},
+      "auth_accepts_lateral": {"22": true, "445": true}
+    },
+    {
+      "id": "vm09-db",
+      "hostname": "db01.lab.local",
+      "ip": "10.10.40.12",
+      "flat_ip": "192.168.100.42",
+      "zone": "OPT2-DATA",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Veritabani Sunucusu (PostgreSQL)",
+      "open_ports": {"22": "SSH", "5432": "PostgreSQL"},
+      "auth_accepts_lateral": {"22": true, "445": false}
+    },
+    {
+      "id": "vm10-mgmt-log",
+      "hostname": "mgmt01.lab.local",
+      "ip": "10.10.50.10",
+      "flat_ip": "192.168.100.50",
+      "zone": "OPT3-MGMT",
+      "os": "Ubuntu Server 24.04 LTS",
+      "role": "Yonetim Bastion + Suricata/Wazuh Log Toplayici",
+      "open_ports": {"22": "SSH", "514": "Syslog"},
+      "auth_accepts_lateral": {"22": true, "445": false}
+    }
+  ],
+  "rules": [
+    {
+      "id": "POL-01",
+      "source": "zone:LAN-CLIENT",
+      "destination": "node:vm01-web",
+      "ports": [80, 443],
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "log": false,
+      "rationale": "Istemcilerin kurumsal web uygulamasina erisimi"
+    },
+    {
+      "id": "POL-02",
+      "source": "any",
+      "destination": "node:vm02-dns",
+      "ports": [53],
+      "protocol": "TCP/UDP",
+      "action": "ALLOW",
+      "log": false,
+      "rationale": "Tum dugumlerin isim cozumleme (DNS) ihtiyaci"
+    },
+    {
+      "id": "POL-03",
+      "source": "node:vm01-web",
+      "destination": "zone:OPT1-APP",
+      "ports": [80, 8080],
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "log": false,
+      "rationale": "Web katmanindan uygulama katmanina HTTP/API trafigi"
+    },
+    {
+      "id": "POL-04",
+      "source": "zone:OPT1-APP",
+      "destination": "node:vm09-db",
+      "ports": [5432],
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "log": false,
+      "rationale": "Yalnizca uygulama sunucularinin veritabanina erisimi"
+    },
+    {
+      "id": "POL-05",
+      "source": "node:vm04-win10,node:vm05-win11",
+      "destination": "node:vm08-filesrv",
+      "ports": [445],
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "log": true,
+      "rationale": "Yetkili Windows istemcilerinin merkezi SMB dosya sunucusuna erisimi"
+    },
+    {
+      "id": "POL-06",
+      "source": "node:vm10-mgmt-log",
+      "destination": "any",
+      "ports": [22],
+      "protocol": "TCP",
+      "action": "ALLOW",
+      "log": true,
+      "rationale": "SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli"
+    },
+    {
+      "id": "POL-07",
+      "source": "any",
+      "destination": "node:vm10-mgmt-log",
+      "ports": [514],
+      "protocol": "UDP/TCP",
+      "action": "ALLOW",
+      "log": false,
+      "rationale": "Tum dugumlerden merkezi log/SIEM sunucusuna syslog aktarimi"
+    },
+    {
+      "id": "POL-08",
+      "source": "zone:LAN-CLIENT",
+      "destination": "zone:LAN-CLIENT",
+      "ports": [22, 445],
+      "protocol": "TCP",
+      "action": "DENY",
+      "log": true,
+      "rationale": "Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle"
+    },
+    {
+      "id": "POL-09",
+      "source": "zone:DMZ",
+      "destination": "zone:OPT2-DATA",
+      "ports": [22, 445, 5432],
+      "protocol": "TCP",
+      "action": "DENY",
+      "log": true,
+      "rationale": "DMZ ihlalinde veri katmanina dogrudan erisimi kes"
+    },
+    {
+      "id": "POL-99",
+      "source": "any",
+      "destination": "any",
+      "ports": ["*"],
+      "protocol": "ANY",
+      "action": "DENY",
+      "log": true,
+      "rationale": "Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi"
+    }
+  ]
+}

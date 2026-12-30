@@ -1,0 +1,181 @@
+Kaynak_VM,Kaynak_Zone,Hedef_VM,Hedef_Zone,Port,Servis,Segmentsiz_Durum,MikroSeg_Karar,Kural_ID,Loglama,Gerekce
+vm01-web,DMZ,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm01-web,DMZ,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm01-web,DMZ,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm01-web,DMZ,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm01-web,DMZ,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm01-web,DMZ,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm02-dns,DMZ,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm02-dns,DMZ,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm02-dns,DMZ,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-09,EVET,DMZ ihlalinde veri katmanina dogrudan erisimi kes
+vm02-dns,DMZ,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm02-dns,DMZ,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm03-kali,LAN-CLIENT,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm03-kali,LAN-CLIENT,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm03-kali,LAN-CLIENT,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm03-kali,LAN-CLIENT,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm03-kali,LAN-CLIENT,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm04-win10,LAN-CLIENT,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm04-win10,LAN-CLIENT,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm04-win10,LAN-CLIENT,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm04-win10,LAN-CLIENT,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),ALLOW,POL-05,EVET,Yetkili Windows istemcilerinin merkezi SMB dosya sunucusuna erisimi
+vm04-win10,LAN-CLIENT,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm04-win10,LAN-CLIENT,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm05-win11,LAN-CLIENT,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm05-win11,LAN-CLIENT,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm05-win11,LAN-CLIENT,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-08,EVET,Istemciden istemciye yatay hareketi (host firewall / port isolation) engelle
+vm05-win11,LAN-CLIENT,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),ALLOW,POL-05,EVET,Yetkili Windows istemcilerinin merkezi SMB dosya sunucusuna erisimi
+vm05-win11,LAN-CLIENT,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm05-win11,LAN-CLIENT,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm06-app1,OPT1-APP,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm07-app2,OPT1-APP,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm08-filesrv,OPT2-DATA,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm01-web,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm02-dns,DMZ,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm10-mgmt-log,OPT3-MGMT,22,SSH,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm09-db,OPT2-DATA,vm10-mgmt-log,OPT3-MGMT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm01-web,DMZ,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm01-web,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm02-dns,DMZ,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm02-dns,DMZ,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm03-kali,LAN-CLIENT,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm03-kali,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm04-win10,LAN-CLIENT,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm04-win10,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm05-win11,LAN-CLIENT,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm05-win11,LAN-CLIENT,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm06-app1,OPT1-APP,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm06-app1,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm07-app2,OPT1-APP,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm07-app2,OPT1-APP,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm08-filesrv,OPT2-DATA,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm08-filesrv,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi
+vm10-mgmt-log,OPT3-MGMT,vm09-db,OPT2-DATA,22,SSH,ALLOW (Flat),ALLOW,POL-06,EVET,SSH yonetim erisimi yalnizca Bastion (vm10-mgmt-log) uzerinden izinli
+vm10-mgmt-log,OPT3-MGMT,vm09-db,OPT2-DATA,445,SMB,ALLOW (Flat),DENY,POL-99,EVET,Varsayilan reddet (Zero-Trust Default Deny) ve SIEM uyari uretimi

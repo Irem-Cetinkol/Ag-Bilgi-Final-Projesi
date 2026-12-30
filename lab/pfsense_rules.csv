@@ -1,0 +1,11 @@
+Rule_ID,pfSense_Interface,Action,Protocol,Source,Destination,Dest_Port,Log,Description
+POL-01,LAN-CLIENT,PASS,TCP,10.10.20.0/24,10.10.10.11,"80,443",No,Istemcilerden DMZ web sunucusuna HTTP/HTTPS erisimi
+POL-02,FLOATING,PASS,TCP/UDP,10.10.0.0/16,10.10.10.12,53,No,Tum segmentlerden dahili DNS sunucusuna erisim
+POL-03,DMZ,PASS,TCP,10.10.10.11,10.10.30.0/24,"80,8080",No,Web sunucusundan uygulama katmanina HTTP/API trafigi
+POL-04,OPT1-APP,PASS,TCP,10.10.30.0/24,10.10.40.12,5432,No,Uygulama sunucularindan PostgreSQL veritabanina erisim
+POL-05,LAN-CLIENT,PASS,TCP,"10.10.20.21,10.10.20.22",10.10.40.11,445,Yes,Yetkili Windows istemcilerden dosya sunucusuna SMB erisimi
+POL-06,OPT3-MGMT,PASS,TCP,10.10.50.10,10.10.0.0/16,22,Yes,Yalnizca Bastion uzerinden SSH yonetim erisimi
+POL-07,FLOATING,PASS,TCP/UDP,10.10.0.0/16,10.10.50.10,514,No,Merkezi SIEM/Syslog log aktarimi
+POL-08,HOST-FW,BLOCK,TCP,10.10.20.0/24,10.10.20.0/24,"22,445",Yes,Ayni segmentte istemciden istemciye SMB/SSH engeli
+POL-09,DMZ,BLOCK,TCP,10.10.10.0/24,10.10.40.0/24,"22,445,5432",Yes,DMZ bolgesinden veri katmanina dogrudan erisim engeli
+POL-99,ALL-INTERFACES,BLOCK,ANY,ANY,ANY,ANY,Yes,Zero-Trust varsayilan reddet ve syslog uyari uretimi
